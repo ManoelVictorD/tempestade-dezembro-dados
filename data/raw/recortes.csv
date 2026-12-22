@@ -1,0 +1,14 @@
+recorte,descricao,valor,unidade,status,fonte,data_fonte,observacao
+municipios_alerta_2026_12_20,Municipios sob alerta de tempestade de perigo potencial,3245,municipios,publicado,INMET,2026-12-20,Total publicado na data; lista municipal nao publicada junto do total no recorte
+estados_alerta_2026_12_20,Estados alcancados pelo alerta de tempestade,16,estados,publicado,INMET,2026-12-20,Nomes das UFs nao publicados no recorte coletado
+municipios_alerta_2026_12_21,Municipios sob novo alerta de tempestade,1352,municipios,publicado,INMET,2026-12-21,Total publicado na data; severidade nao declarada no recorte coletado
+estados_alerta_2026_12_21,Estados alcancados pelo novo alerta de tempestade,10,estados,publicado,INMET,2026-12-21,Nomes das UFs nao publicados no recorte coletado
+chuva_min_mm_hora,Chuva minima prevista no alerta de perigo potencial,20,mm_por_hora,publicado,INMET,2026-12-20,Faixa publicada de 20 a 30 mm por hora
+chuva_max_mm_hora,Chuva maxima prevista no alerta de perigo potencial,30,mm_por_hora,publicado,INMET,2026-12-20,Faixa publicada de 20 a 30 mm por hora
+chuva_max_mm_dia,Chuva maxima prevista no dia no alerta de perigo potencial,50,mm_por_dia,publicado,INMET,2026-12-20,Publicado como ate 50 mm no dia
+vento_min_kmh,Vento minimo previsto no alerta de perigo potencial,40,km_por_hora,publicado,INMET,2026-12-20,Faixa publicada de 40 a 60 km/h
+vento_max_kmh,Vento maximo previsto no alerta de perigo potencial,60,km_por_hora,publicado,INMET,2026-12-20,Faixa publicada de 40 a 60 km/h
+granizo_previsto,Granizo previsto no alerta de perigo potencial,,qualitativo,publicado_qualitativo,INMET,2026-12-20,Previsto sem quantidade nem lista de municipios no recorte
+severidade_2026_12_21,Severidade do alerta de 21/12/2026,,qualitativo,nao_publicado,INMET,2026-12-21,O recorte coletado nao declara a severidade do segundo dia
+sobreposicao_20_21,Municipios presentes nos alertas de 20/12 e de 21/12/2026,,municipios,nao_publicado,INMET,2026-12-21,Sem as listas municipais a repeticao real nao pode ser calculada
+lista_municipios_por_dia,Lista de municipios e UFs de cada aviso de dezembro,,municipios,aguardando_microdado,INMET,2026-12-21,Exige o microdado por municipio e dia; a ingestao real esta pronta e testada

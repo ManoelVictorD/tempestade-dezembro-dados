@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Metodologia: Tempestade de Dezembro em Dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<p class="chapeu">Tempestade de Dezembro em Dados</p>
+<h1>Metodologia</h1>
+<p>Dois totais publicados sustentam o projeto: 3.245 municípios de 16 estados sob
+alerta de tempestade de perigo potencial em 20/12/2026 e 1.352 municípios de 10
+estados em 21/12/2026 (INMET nas duas datas). A variação derivada é de menos 1.893
+municípios, ou menos 58,34%. Variação de total não mede repetição: sem a lista
+municipal de cada dia, a sobreposição entra como não publicado.</p>
+<h2>Índice de pressão e classe de repetição</h2>
+<p>Por município, o índice de 0 a 100 combina dias de aviso em dezembro contra o
+maior valor do recorte (peso 45), severidade máxima (25), chuva máxima saturando em
+100 mm/dia (15), vento máximo saturando em 100 km/h (10) e granizo (5). A classe de
+repetição lê os dias: ocasional com 1, recorrente com 2 a 3, frequente com 4 a 5 e
+persistente com 6 ou mais. Pesos são premissas declaradas em código e o painel
+permite variar o peso da repetição ao vivo. Componente não publicado entra como
+ausência contada, e o índice vira piso, nunca medida inventada.</p>
+<h2>Demonstração e microdado real</h2>
+<p>Sem a lista municipal publicada, o ranking usa série sintética determinística com
+semente 20261222, rotulada em toda linha. A ingestão real aceita CSV com código IBGE,
+município, UF, data, severidade, chuva, vento e granizo, uma linha por aviso e
+município, valida esquema e domínio, agrega dias distintos e máximos e reproduz o
+mesmo ranking sem mudar o método.</p>
+<h2>Conferência</h2>
+<p>DuckDB e Polars calculam os mesmos agregados por UF, classe e severidade por
+caminhos independentes e a construção reprova se divergirem. O recorte vale até
+20/01/2027; depois disso o pipeline de frescor falha pedindo nova coleta.</p>
+<p><a href="index.html">Voltar ao painel</a> · <a href="fontes.html">Fontes</a></p>
+</main>
+</body>
+</html>

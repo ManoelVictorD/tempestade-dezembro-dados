@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="3.245 municípios sob alerta de tempestade do INMET em 20/12/2026 e 1.352 em 21/12: análise reproduzível da repetição por município, UF e severidade, com fonte e data por número.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Tempestade de Dezembro em Dados: onde o aviso se repete">
+<meta property="og:description" content="3.245 municípios sob alerta de tempestade em 20/12/2026 e 1.352 em 21/12: repetição por município, UF e severidade em análise reproduzível DuckDB e Polars.">
+<meta property="og:url" content="https://manoelvictord.github.io/tempestade-dezembro-dados/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/tempestade-dezembro-dados/">
+<title>Tempestade de Dezembro em Dados: onde o aviso se repete</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Tempestade de Dezembro em Dados", "url": "https://manoelvictord.github.io/tempestade-dezembro-dados/", "description": "Análise reproduzível dos avisos de tempestade do INMET em dezembro de 2026 por município, UF e severidade, com ranking de repetição e fonte e data por número.", "inLanguage": "pt-BR", "creator": {"@type": "Person", "name": "Manoel Victor Duarte"}, "isAccessibleForFree": true}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <div class="chuva" aria-hidden="true"></div>
+  <div class="cabecalho-dentro">
+    <p class="chapeu">Boletim de tempestade · dezembro de 2026 · DuckDB e Polars</p>
+    <h1>Onde o aviso de tempestade se repete</h1>
+    <p class="linha-fina">Em 20/12/2026, o INMET manteve alerta de tempestade de perigo
+    potencial para <strong>3.245 municípios</strong> de 16 estados, com chuva de 20 a
+    30 mm por hora ou até 50 mm no dia, ventos de 40 a 60 km/h e granizo. Em
+    21/12/2026, novo alerta alcançou <strong>1.352 municípios</strong> de 10 estados.
+    O total caiu 58,34%, mas queda de total não diz onde o aviso insistiu: sem a lista
+    de municípios de cada dia, a repetição real continua não publicada.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="linha-tempo" aria-label="Linha do tempo dos avisos publicados">
+    <article class="dia dia-forte">
+      <span class="data">20/12/2026</span>
+      <span class="numero">3.245</span>
+      <h2>municípios em 16 estados</h2>
+      <p>Perigo potencial: chuva de 20 a 30 mm/h ou até 50 mm/dia, vento de 40 a
+      60 km/h e granizo. INMET, 20/12/2026.</p>
+    </article>
+    <div class="seta" aria-hidden="true"><span class="seta-rotulo">−1.893 municípios<br>−58,34% no total</span></div>
+    <article class="dia">
+      <span class="data">21/12/2026</span>
+      <span class="numero">1.352</span>
+      <h2>municípios em 10 estados</h2>
+      <p>Novo alerta de tempestade. Severidade e nomes das UFs não declarados no
+      recorte coletado. INMET, 21/12/2026.</p>
+    </article>
+    <article class="dia dia-incognita">
+      <span class="data">sobreposição</span>
+      <span class="numero">?</span>
+      <h2>quantos repetiram</h2>
+      <p>Não publicado: exige a lista municipal de cada dia. Ausência declarada,
+      nunca zero inventado.</p>
+    </article>
+  </section>
+  <section aria-labelledby="titulo-ranking">
+    <h2 id="titulo-ranking">Ranking de repetição, demonstração rotulada</h2>
+    <p class="aviso">O microdado municipal dos avisos ainda não foi publicado no
+    recorte. O ranking abaixo roda sobre série sintética determinística, com semente
+    declarada, para provar o método: dias de aviso em dezembro, severidade máxima,
+    chuva, vento e granizo combinados num índice de pressão com pesos declarados.
+    Nenhum município real aparece aqui. A ingestão do arquivo real está pronta e
+    testada no repositório.</p>
+    <div class="controles">
+      <label>UF
+        <select id="filtro-uf"><option value="">Todas</option></select>
+      </label>
+      <label>Classe de repetição
+        <select id="filtro-classe">
+          <option value="">Todas</option>
+          <option value="ocasional">Ocasional (1 dia)</option>
+          <option value="recorrente">Recorrente (2 a 3 dias)</option>
+          <option value="frequente">Frequente (4 a 5 dias)</option>
+          <option value="persistente">Persistente (6 dias ou mais)</option>
+        </select>
+      </label>
+      <label>Buscar
+        <input id="busca" type="search" placeholder="DEMO-001" autocomplete="off">
+      </label>
+      <label>Peso da repetição no índice: <output id="peso-saida">45</output>
+        <input id="peso-repeticao" type="range" min="0" max="80" step="5" value="45">
+      </label>
+    </div>
+    <p id="estado" class="carregando" role="status" aria-live="polite" aria-busy="true">Carregando demonstração…</p>
+    <div class="tabela-caixa" tabindex="0" role="region" aria-label="Tabela de municípios rolável horizontalmente">
+      <table>
+        <thead><tr>
+          <th scope="col">#</th><th scope="col">Município</th><th scope="col">UF</th>
+          <th scope="col">Dias de aviso</th><th scope="col">Classe</th>
+          <th scope="col">Severidade máxima</th><th scope="col">Índice de pressão</th>
+          <th scope="col">Faixa</th>
+        </tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" class="vazio" hidden>Nenhum município da demonstração passa nesse
+    filtro. Afrouxe a UF, a classe ou a busca.</p>
+    <div id="detalhe" class="detalhe" hidden></div>
+  </section>
+  <section aria-labelledby="titulo-metodo">
+    <h2 id="titulo-metodo">Método em uma leitura</h2>
+    <ol class="metodo">
+      <li><strong>Total não é repetição.</strong> Cair de 3.245 para 1.352 municípios
+      não prova que o mesmo lugar saiu do alerta; só a lista por dia prova.</li>
+      <li><strong>Dois motores, um resultado.</strong> DuckDB e Polars calculam os
+      mesmos agregados por UF, classe e severidade; divergência reprova a construção.</li>
+      <li><strong>Peso declarado.</strong> Repetição vale 45, severidade 25, chuva 15,
+      vento 10 e granizo 5; o controle acima recalcula o ranking ao vivo.</li>
+      <li><strong>Frescor com validade.</strong> O recorte vale até 20/01/2027 e o
+      pipeline falha alto depois disso, pedindo nova coleta no INMET.</li>
+    </ol>
+    <p>Detalhes em <a href="metodologia.html">metodologia</a> e
+    <a href="fontes.html">fontes</a>. Código, notebook e dados em
+    <a href="https://github.com/ManoelVictorD/tempestade-dezembro-dados">github.com/ManoelVictorD/tempestade-dezembro-dados</a>.</p>
+  </section>
+  <footer>
+    <p>Tempestade de Dezembro em Dados · licença MIT · nenhum dado pessoal coletado ·
+    demonstração sintética rotulada em toda linha.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

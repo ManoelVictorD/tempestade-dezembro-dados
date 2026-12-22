@@ -1,0 +1,85 @@
+:root{
+  --ceu:#eef1f6; --papel:#ffffff; --tinta:#17203a; --violeta:#5b2ea6;
+  --relampago:#e8a00c; --chuva:#2f6fb2; --linha:#b9c2d8; --foco:#3d1a73;
+  --noite:#1d2440;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ceu);color:var(--tinta);
+  font-family:Verdana,Geneva,system-ui,sans-serif;line-height:1.55}
+.pular{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;
+  padding:.75rem 1rem;z-index:10}
+.pular:focus{left:0}
+.cabecalho{position:relative;background:var(--noite);color:#f2f4fa;overflow:hidden}
+.chuva{position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:repeating-linear-gradient(105deg,transparent 0 34px,rgba(140,180,230,.55) 34px 36px,transparent 36px 72px);
+  animation:cair 1.6s linear infinite}
+@keyframes cair{from{background-position:0 0}to{background-position:-72px 144px}}
+.cabecalho-dentro{position:relative;max-width:76rem;margin:0 auto;
+  padding:2.6rem clamp(1rem,4vw,3.5rem) 2.2rem}
+.chapeu{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;
+  color:var(--relampago);font-weight:700;margin:0}
+h1{font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(2rem,5.2vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem;max-width:18ch}
+.linha-fina{font-size:1.08rem;max-width:68ch;margin:0}
+main{max-width:76rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3.5rem) 3rem;min-width:0}
+h2{font-family:Georgia,serif;font-size:clamp(1.35rem,2.6vw,1.9rem);margin:2.2rem 0 .7rem}
+.linha-tempo{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:1rem;
+  align-items:stretch;margin-top:.4rem}
+.dia{background:var(--papel);border:1px solid var(--linha);
+  border-top:.55rem solid var(--chuva);padding:1.1rem;border-radius:.35rem;min-width:0}
+.dia-forte{border-top-color:var(--violeta)}
+.dia-incognita{border-top-color:var(--relampago);border-style:dashed}
+.data{display:block;text-transform:uppercase;letter-spacing:.14em;
+  font-size:.78rem;font-weight:700;color:var(--violeta)}
+.numero{display:block;font-family:Georgia,serif;font-size:3rem;font-weight:700;
+  line-height:1.05;color:var(--violeta)}
+.dia h2{font-size:1.08rem;margin:.45rem 0 .3rem}
+.dia p{margin:0}
+.seta{display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;color:var(--chuva);padding:0 .2rem}
+.aviso{border-left:.45rem solid var(--relampago);background:var(--papel);
+  padding:.8rem 1rem;max-width:76ch}
+.controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:1rem;margin:1.2rem 0}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600}
+select,input[type="search"]{min-height:44px;padding:.55rem .7rem;
+  border:2px solid var(--tinta);border-radius:.35rem;background:#fff;
+  color:var(--tinta);font:inherit}
+input[type="range"]{min-height:44px;accent-color:var(--violeta);width:100%}
+select:hover,input:hover{border-color:var(--violeta)}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+#estado{font-weight:600;color:var(--violeta)}
+.tabela-caixa{overflow-x:auto;max-width:100%;min-width:0;
+  background:var(--papel);border:1px solid var(--linha)}
+table{border-collapse:collapse;width:100%;min-width:46rem}
+th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--linha)}
+thead th{background:var(--noite);color:#f2f4fa}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#e3e9f6}
+tbody tr:active{background:#ccd8f0}
+.barra{display:block;height:.55rem;
+  background:linear-gradient(90deg,var(--chuva),var(--violeta));
+  border-radius:1rem;margin-top:.25rem;transition:width .5s ease}
+.vazio,.detalhe{background:var(--papel);border:1px dashed var(--violeta);
+  padding:1rem;margin-top:1rem}
+.metodo li{margin-bottom:.6rem;max-width:76ch}
+a{color:var(--violeta);font-weight:600;overflow-wrap:anywhere}
+footer{margin-top:3rem;border-top:2px solid var(--linha);padding-top:1rem}
+section{min-width:0}
+td{overflow-wrap:anywhere}
+#estado.carregando{color:var(--chuva)}
+#estado.erro{color:#7a1400;background:#fde8e0;border:1px solid #b03a1a;
+  padding:.8rem 1rem}
+select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:900px){
+  .linha-tempo{grid-template-columns:1fr}
+  .seta{padding:.2rem 0}
+  main{padding:1.4rem 1rem 2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chuva{animation:none}
+  .barra{transition:none}
+  #estado.carregando{animation:none}
+}

@@ -1,0 +1,20 @@
+{
+ "projeto": "tempestade-dezembro-dados",
+ "arquetipo": "boletim-noturno-com-linha-do-tempo-de-dois-dias",
+ "paleta": [
+  "#eef1f6",
+  "#17203a",
+  "#5b2ea6",
+  "#e8a00c",
+  "#2f6fb2"
+ ],
+ "tipografia": "Georgia serifada nos titulos e numeros + Verdana no texto",
+ "layout": "cabecalho noturno com chuva diagonal animada, linha do tempo 20 para 21/12 com seta de variacao e incognita da sobreposicao, ranking abaixo",
+ "movimento": "chuva diagonal em CSS com movimento reduzido respeitado; barras de indice de pressao",
+ "anti_referencias": [
+  "termometro lateral do modelo",
+  "grade generica de cartoes",
+  "paleta de projeto irmao",
+  "numero sem fonte"
+ ]
+}
