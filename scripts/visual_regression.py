@@ -24,7 +24,8 @@ from servidor_painel import servir  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 BASELINES = RAIZ / "tests" / "visual-baselines"
-VIEWPORTS = [("desktop", 1440, 900), ("tablet", 768, 1024), ("mobile", 390, 844)]
+VIEWPORTS = [("desktop", 1440, 900), ("tablet", 768, 1024), ("mobile", 390, 844),
+             ("estreito", 320, 720)]
 TOLERANCIA = 0.02  # 2% dos pixels: fonte e render entre ambientes variam pouco
 
 
