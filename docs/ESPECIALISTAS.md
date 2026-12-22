@@ -28,3 +28,21 @@ amarrada ao HEAD publicado e ao CI ao vivo.
 | ESP-19 | Release e supply chain | PASSA | pins por versão e SHA, actions.lock verificado, SBOM CycloneDX, Dependabot com cooldown de 7 dias |
 | ESP-20 | Observabilidade e incidente | PASSA | `INCIDENT-RESPONSE.md`, runbook em `docs/RUNBOOK.md`, uptime e frescor agendados, canário A49 |
 | ESP-21 | Dados, ML e IA Aplicada | PASSA | índice com pesos declarados e ajustáveis, cartão do conjunto em `docs/DATASET-CARD.md`, viés da demonstração declarado, humano decide |
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD 259ab76e30 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` no CI, orcamento gzip executavel e `lighthouserc.json`.
+- ESP-16 Acessibilidade: PASSA. job axe (acessibilidade) verde no HEAD e `scripts/axe-check.mjs`.
+- ESP-17 Codigo limpo e higiene: PASSA. ruff check e python -m mypy src no CI, pre-commit com ruff e gitleaks.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `INCIDENT-RESPONSE.md` e security.txt publicado.
+- ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md`, indice com pesos declarados e ajustaveis, vies da demonstracao declarado e humano decide; sem modelo treinado.
