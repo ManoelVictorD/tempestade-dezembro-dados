@@ -46,3 +46,15 @@ cada linha cita o arquivo ou job conferido.
 - ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `INCIDENT-RESPONSE.md` e security.txt publicado.
 - ESP-21 Dados, ML e IA Aplicada: PASSA em dados: `docs/DATASET-CARD.md`, indice com pesos declarados e ajustaveis, vies da demonstracao declarado e humano decide; sem modelo treinado.
+
+## Revalidação ESP-01 a ESP-07 (23/12/2026, passada das 06:15)
+
+Conferência sobre o HEAD remoto 94a52e551e e correções aplicadas nesta passada, um dono por repo. Veredito sem prova não conta.
+
+- ESP-01 Produto: PASSA. JTBD, North Star e guarda já existiam; árvore de oportunidade e solução (OST) e classificação de Kano como hipótese sem amostra aplicados nesta passada em `docs/PRODUTO.md`. Nenhuma telemetria é coletada.
+- ESP-02 Arquitetura: PASSA. `docs/architecture.md` e ADR 0001 conferidos.
+- ESP-03 UX/UI: PASSA. `docs/DESIGN.md` com referências adotadas, rejeitadas e anti-referências e identidade própria conferidos.
+- ESP-04 Front-end: PASSA. Painel com schema.org, Open Graph, canonical e sitemap já existia; description, Open Graph, canonical e schema.org WebPage aplicados nesta passada em `docs/fontes.html` e `docs/metodologia.html`.
+- ESP-05 Back-end/API: N/A justificado. Sem servidor nem API pública, pipeline local e painel estático.
+- ESP-06 Dados/BI: PASSA. `docs/DICIONARIO-DE-DADOS.md`, recortes com fonte e data e lacuna declarada conferidos.
+- ESP-07 Mobile/PWA: N/A justificado para PWA instalável em `docs/MOBILE.md`, painel de leitura de recorte datado sem uso em tela inicial, sem estado local e sem entrada compartilhada; matriz de larguras conferida.

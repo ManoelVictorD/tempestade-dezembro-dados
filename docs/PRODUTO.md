@@ -24,3 +24,11 @@ risco zero, e variação de total nunca é vendida como repetição.
 Critério de aceite: fluxo principal funciona como documentado, com estados de
 erro claros, acessível por teclado com foco visível e movimento reduzido, e
 regressão coberta por teste automatizado no CI.
+
+## Árvore de oportunidade e solução (OST)
+
+Resultado desejado: prioridade defensável de prevenção e cobertura onde o aviso de tempestade se repete em dezembro. Oportunidades: total do dia sem repetição por município, lacuna de sobreposição escondida e número sem fonte ou data. Soluções entregues: ranking de repetição por município, UF e severidade, dois totais publicados com variação derivada e lacuna declarada. Experimento de validação: conferir um município do ranking contra a fonte e a data citadas antes de priorizar.
+
+## Classificação de Kano (hipótese, sem amostra)
+
+Hipótese sem amostra coletada, a validar com quem usa: básico, fonte, data e recorte em cada número; desempenho, ranking de repetição legível em minutos; encantamento, páginas de metodologia e fontes abertas para auditoria. Nenhuma telemetria é coletada, então a classificação não é medição.
