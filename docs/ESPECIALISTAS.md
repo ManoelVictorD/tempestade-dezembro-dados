@@ -76,3 +76,12 @@ por superficie inexistente, com o motivo na linha.
 | ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: PASSA aplicado nesta passada: `requirements.txt` e `requirements-dev.txt` regenerados com todas as transitivas fixadas e hashes sha256 do PyPI, instalacao no CI com --require-hashes; ZAP com fail_action true conferido |
 | ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
 | ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |
+
+## ESP-20, runbook no detector endurecido (2026-12-23)
+
+Veredito: aprovado após correção. O `docs/RUNBOOK.md` foi completado
+na passada especialistas ESP-15 a ESP-21 de 2026-12-23 com os cinco
+temas de operação, subida, saúde, diagnóstico, rollback e escalação,
+com comandos e caminhos reais desta stack, preservando o conteúdo
+válido anterior. Verificação local pela função `runbook_operacao_ok`
+do detector endurecido antes do push, sem tema faltante.
