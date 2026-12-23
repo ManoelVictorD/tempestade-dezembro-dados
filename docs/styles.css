@@ -83,3 +83,31 @@ select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
   .barra{transition:none}
   #estado.carregando{animation:none}
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .tabela-caixa, .linha-tempo, .detalhe, .cabecalho { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .erro, .dia-forte { border: 2px solid Highlight; font-weight: bold; }
+  .aviso, .dia-incognita { border: 2px dashed CanvasText; }
+  .data { border: 1px solid CanvasText; }
+  .barra { background: Highlight; border: 1px solid CanvasText; }
+  .vazio, .carregando { border: 1px dashed CanvasText; }
+  .pular { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  th, td { border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
