@@ -13,3 +13,18 @@ ou mais em 72 h com 6 h e correcao priorizada; 1 ou mais em 30 dias
 com 72 h revisa o orcamento. Recorte vencido reprova o gate de
 frescor ate atualizar a fonte ou retirar o texto. Rollback em
 `docs/ROLLBACK.md` e postmortem sem culpa em `docs/RUNBOOK.md`.
+
+## Ensaio de recuperacao de desastre (DiRT, 2027-01-01)
+
+Servico em producao: o painel publicado com a analise de
+repeticao de alertas de dezembro. Ensaio periodico planejado, a
+cada rotacao de especialistas: simular a indisponibilidade da
+fonte de dados e a publicacao de um artefato com recorte errado,
+medindo a volta ao ultimo artefato bom e a correcao publica da
+data e da fonte exibidas. Regras de engajamento escritas antes:
+emergencia real prevalece, ensaio fora do pico de consulta em
+temporal, parada imediata se o painel real mostrar numero errado.
+Comando e comunicacao exercitados junto, registro com hora e
+HEAD. Esperado contra observado: ranking volta ao artefato bom e
+nenhum municipio muda de classe sem dado novo. Achado vira
+correcao com dono e prazo, provada em novo ensaio.

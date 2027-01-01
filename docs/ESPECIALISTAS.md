@@ -85,3 +85,30 @@ temas de operação, subida, saúde, diagnóstico, rollback e escalação,
 com comandos e caminhos reais desta stack, preservando o conteúdo
 válido anterior. Verificação local pela função `runbook_operacao_ok`
 do detector endurecido antes do push, sem tema faltante.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 6ca5ed483ad37198244ac2e534a407ca994c1f02. Superficie
+lida no codigo Python e no painel antes de cada veredito.
+
+- ESP-08 Desktop: N/A. Sem Electron nem aplicativo desktop; a
+  entrega e painel web gerado a partir da analise.
+- ESP-09 IoT/embarcado: N/A. Nenhum firmware ou sensor proprio; o
+  dado vem de aviso oficial agregado, nao de aparelho do projeto.
+- ESP-10 Cloud/DevOps/SRE: PASSA. DiRT em docs/SLO.md com cenario
+  de fonte indisponivel e artefato com recorte errado.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta nem login no painel
+  publicado; nao ha mecanismo de bloqueio a testar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de publicar so agregado por municipio, com fonte e data
+  em cada fato, foi conferida contra os requisitos de nao expor
+  pessoa, de nao transformar repeticao de aviso em previsao e de
+  reproduzir o calculo a partir do dado versionado; o desenho
+  atende aos tres, sem achado aberto.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal: o insumo e alerta meteorologico agregado
+  por municipio, sem titular identificado.
+- ESP-14 QA: PASSA. Ramificacoes de classe_repeticao,
+  faixa_pressao e variacao_percentual em
+  tests/test_a204_ramificacoes.py, com os dois lados de cada
+  corte.
