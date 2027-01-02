@@ -112,3 +112,17 @@ lida no codigo Python e no painel antes de cada veredito.
   faixa_pressao e variacao_percentual em
   tests/test_a204_ramificacoes.py, com os dois lados de cada
   corte.
+
+## ESP-15 a ESP-21 (2027-01-02)
+
+HEAD base: d32c0a315846d4d67493db2a68761873169762fb. Analise reproduzivel de aviso do INMET com painel estatico: a
+passada conferiu pagina por pagina e o ambiente de quem refaz as
+contas.
+
+- ESP-15 imagem responsiva: N/A. nenhum img ou picture nas quatro paginas publicadas, os graficos sao desenhados e a captura mora so no README; sem imagem de conteudo, sem srcset.
+- ESP-16 titulo por pagina ou vista: PASSA. indice, metodologia, fontes e relatorio ja tinham titulo proprio e descritivo cada um, conferidos um a um no HTML gerado e na fonte.
+- ESP-17 excecao nunca ignorada: PASSA. check-links declara o arquivo ilegivel pulado; nenhuma outra captura vazia na varredura do codigo de analise e dos testes.
+- ESP-18 ambiente documentado: PASSA. .env.example novo declara a ausencia de variavel de produto e de credencial; protecao de .env entrou no .gitignore que nao tinha nenhuma.
+- ESP-19 dependency review: PASSA. dependency review no CI relido, so pull request e fail-on-severity high; nada a mexer.
+- ESP-20 alerta acionavel: PASSA. criterio de chamado no SLO pensado para numero errado publicado com cara de fato sobre municipio em alerta.
+- ESP-21 esquema de dados de modelo: N/A. estatistica descritiva com DuckDB e Polars sobre aviso publico, sem treino nem inferencia; nao existe esquema de modelo a validar.

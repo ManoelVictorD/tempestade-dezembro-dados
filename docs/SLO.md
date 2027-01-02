@@ -28,3 +28,7 @@ Comando e comunicacao exercitados junto, registro com hora e
 HEAD. Esperado contra observado: ranking volta ao artefato bom e
 nenhum municipio muda de classe sem dado novo. Achado vira
 correcao com dono e prazo, provada em novo ensaio.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-02)
+
+Pessoa entra quando o painel publicado mostrar numero errado sobre municipio em alerta ou a fonte mudar de formato e a reproducao quebrar com a analise no ar, porque numero com cara de fato orienta decisao de quem le. A acao esperada e tirar o numero do ar ou marcar o recorte como vencido ate a conta fechar de novo. Atraso de coleta sem publicacao nova, ou ajuste de metodologia, segue o fluxo normal de revisao sem acordar ninguem.

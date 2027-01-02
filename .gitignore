@@ -10,3 +10,8 @@ sbom.json
 .stryker-tmp/
 reports/
 .ruff_cache/
+
+# Ambiente (nunca versionar .env real; o exemplo fica)
+.env
+.env.*
+!.env.example
